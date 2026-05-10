@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTwo Resell - Onboarding</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #667eea;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-icon {
+            text-align: center;
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .code-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .code-value {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .instructions {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+        }
+
+        .instructions li {
+            margin: 10px 0;
+            color: #555;
+        }
+
+        .discord-btn {
+            background: #5865F2;
+            margin-top: 10px;
+        }
+
+        .discord-btn:hover {
+            background: #4752C4;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+            
+            .code-value {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>🎯 LTwo Resell</h1>
+            <p>Bienvenue dans la communauté</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar" style="width: 33%"></div>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Vérification en cours...</p>
+        </div>
+
+        <!-- PAGE 1: Vérification -->
+        <div class="page active" id="page1">
+            <h2>Vérifiez votre accès</h2>
+            <p class="subtitle">Entrez les informations de votre achat</p>
+
+            <form id="form1">
+                <div class="form-group">
+                    <label for="email">Adresse email *</label>
+                    <input type="email" id="email" required placeholder="votre@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="nom">Nom complet *</label>
+                    <input type="text" id="nom" required placeholder="Jean Dupont">
+                </div>
+
+                <button type="submit" class="btn">Vérifier et continuer</button>
+            </form>
+        </div>
+
+        <!-- PAGE 2: Informations -->
+        <div class="page" id="page2">
+            <h2>Parlez-nous de vous</h2>
+            <p class="subtitle">Pour personnaliser votre expérience</p>
+
+            <form id="form2">
+                <div class="form-group">
+                    <label for="objectifs">Vos objectifs dans le resell *</label>
+                    <textarea id="objectifs" required placeholder="Ex: Gagner 500€/mois avec Vinted, apprendre le sourcing sur AliExpress..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="niveau">Niveau d'expérience *</label>
+                    <select id="niveau" required>
+                        <option value="">Sélectionnez...</option>
+                        <option value="Débutant">Débutant - Je commence</option>
+                        <option value="Intermédiaire">Intermédiaire - Quelques ventes</option>
+                        <option value="Avancé">Avancé - Expérimenté</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Budget de départ *</label>
+                    <input type="text" id="budget" required placeholder="Ex: 100€, 500€, 1000€...">
+                </div>
+
+                <button type="submit" class="btn">Enregistrer et obtenir mon accès</button>
+            </form>
+        </div>
+
+        <!-- PAGE 3: Code Discord -->
+        <div class="page" id="page3">
+            <div class="success-icon">🎉</div>
+            <h2>Bienvenue !</h2>
+            <p class="subtitle">Voici votre code d'accès Discord</p>
+
+            <div class="code-display">
+                <p style="font-size: 14px; opacity: 0.9;">Votre code personnel</p>
+                <div class="code-value" id="discordCode">LTWO-XXXXX</div>
+                <button class="copy-btn" onclick="copyCode()">📋 Copier le code</button>
+            </div>
+
+            <div class="instructions">
+                <strong>Prochaines étapes :</strong>
+                <ol>
+                    <li>Copiez votre code ci-dessus</li>
+                    <li>Rejoignez le serveur Discord</li>
+                    <li>Collez le code dans le salon <strong>#essai</strong></li>
+                    <li>Votre rôle sera attribué automatiquement ✅</li>
+                </ol>
+            </div>
+
+            <button class="btn discord-btn" onclick="openDiscord()">🎮 Rejoindre le serveur Discord</button>
+        </div>
+    </div>
+
+    <script>
+        // Configuration - REMPLACEZ CES URLs PAR VOS WEBHOOKS N8N
+        const WEBHOOK_VERIFY = 'https://n8n-xijf.onrender.com/webhook-test/verify-email';
+        const WEBHOOK_COMPLETE = 'https://n8n-xijf.onrender.com/webhook-test/complete-onboarding';
+        const DISCORD_INVITE = 'https://discord.gg/kunuPFpjvU';
+
+        let sessionToken = null;
+        let userEmail = null;
+
+        // Navigation entre pages
+        function showPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+            
+            const progress = pageNumber * 33.33;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+            setTimeout(() => errorDiv.classList.remove('show'), 5000);
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').classList.toggle('show', show);
+        }
+
+        // PAGE 1: Vérification
+        document.getElementById('form1').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const nom = document.getElementById('nom').value;
+            
+            showLoading(true);
+            
+            try {
+                const response = await fetch(WEBHOOK_VERIFY, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, nom })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    sessionToken = data.token;
+                    userEmail = email;
+                    showPage(2);
+                } else {
+                    showError(data.message || 'Email non trouvé ou déjà utilisé. Vérifiez votre achat.');
+                }
+            } catch (error) {
+                showError('Erreur de connexion. Vérifiez votre internet et réessayez.');
+            } finally {
+                showLoading(false);
+            }
+        });
+
+        // PAGE 2: Informations complémentaires
+        document.getElementById('form2').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const objectifs = document.getElementById('objectifs').value;
+            const niveau = document.getElementById('niveau').value;
+            const budget = document.getElementById('budget').value;
+            
+            showLoading(true);
+            
+            try {
+                const response = await fetch(WEBHOOK_COMPLETE, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: userEmail,
+                        token: sessionToken,
+                        objectifs,
+                        niveau,
+                        budget
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('discordCode').textContent = data.discordCode;
+                    showPage(3);
+                } else {
+                    showError(data.message || 'Une erreur est survenue. Contactez le support.');
+                }
+            } catch (error) {
+                showError('Erreur de connexion. Vérifiez votre internet et réessayez.');
+            } finally {
+                showLoading(false);
+            }
+        });
+
+        // Copier le code
+        function copyCode() {
+            const code = document.getElementById('discordCode').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✅ Copié !';
+                setTimeout(() => btn.textContent = originalText, 2000);
+            });
+        }
+
+        // Ouvrir Discord
+        function openDiscord() {
+            window.open(DISCORD_INVITE, '_blank');
+        }
+
+        // Empêcher le retour arrière
+        window.history.pushState(null, null, window.location.href);
+        window.onpopstate = function () {
+            window.history.pushState(null, null, window.location.href);
+        };
+    </script>
+</body>
+</html>
